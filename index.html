@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vida Fut - Caça-níquel Turbinado</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body{margin:0;font-family:sans-serif;background:linear-gradient(180deg,#071129,#08121b);color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;}
+.wrap{width:90%;max-width:960px;padding:20px;background:rgba(0,0,0,0.5);border-radius:16px;text-align:center;}
+.reels{display:flex;justify-content:center;gap:12px;margin:20px 0;}
+.reel{width:100px;height:100px;border-radius:12px;background:#0f1724;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:2px solid rgba(255,255,255,0.2);}
+.reel img{width:60px;height:60px;}
+button{padding:12px 20px;margin:6px;border-radius:12px;border:none;background:linear-gradient(90deg,#ffcc00,#ffb84d);color:#081020;font-weight:bold;cursor:pointer;}
+.status{margin-top:12px;font-weight:bold;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Vida Fut</h1>
+<div class="reels">
+<div class="reel"><img src="assets/bola.png" alt="bola"></div>
+<div class="reel"><img src="assets/luva.png" alt="luva"></div>
+<div class="reel"><img src="assets/chuteira.png" alt="chuteira"></div>
+</div>
+<button id="spinBtn">GIRAR</button>
+<div class="status" id="status">Pronto para girar!</div>
+</div>
+<script>
+// Placeholder JS para girar e mostrar resultado
+const reels = document.querySelectorAll('.reel img');
+const spinBtn = document.getElementById('spinBtn');
+const status = document.getElementById('status');
+const symbols = ["bola.png","luva.png","chuteira.png","meia.png","camisa.png","calcao.png","trofeu.png","premio.png","x.png"];
+spinBtn.addEventListener('click',()=>{
+for(let i=0;i<reels.length;i++){
+const rand = symbols[Math.floor(Math.random()*symbols.length)];
+reels[i].src = "assets/"+rand;
+}
+status.textContent="Girado! Confira os resultados.";
+});
+</script>
+</body>
+</html>
